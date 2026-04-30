@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rafi Khan | Pixel World</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Secret pixel button (bottom-left corner) -->
+  <div id="secretBtn" title="..."></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">RK<span class="blink">_</span></div>
+    <ul>
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#fighter">PIXEL FIGHTER</a></li>
+      <li><a href="#games">MINI GAMES</a></li>
+      <li><a href="#about">ABOUT</a></li>
+    </ul>
+    <div class="nav-lives">❤️❤️❤️</div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="pixel-avatar">
+        <div class="avatar-body"></div>
+      </div>
+      <div class="hero-text">
+        <p class="pre-title">[ PLAYER 1 HAS ENTERED ]</p>
+        <h1 class="glitch" data-text="RAFI KHAN">RAFI KHAN</h1>
+        <div class="hero-tags">
+          <span class="tag">🎮 GAME DEV</span>
+          <span class="tag">🏫 VILLAGE SCHOOL</span>
+          <span class="tag">📚 8TH GRADE</span>
+          <span class="tag">⚡ AGE 14</span>
+        </div>
+        <p class="hero-desc">
+          Young coder &amp; game developer building wild things with code.
+          Creator of <strong>PIXEL FIGHTERS</strong> — the ultimate battle arena.
+        </p>
+        <div class="hero-btns">
+          <a href="#fighter" class="btn btn-primary">▶ PLAY PIXEL FIGHTERS</a>
+          <a href="#games" class="btn btn-secondary">🎲 MINI GAMES</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint blink">▼ SCROLL DOWN ▼</div>
+  </section>
+
+  <!-- PIXEL FIGHTERS EMBED -->
+  <section id="fighter" class="section fighter-section">
+    <div class="section-header">
+      <h2>⚔️ PIXEL FIGHTERS</h2>
+      <p class="section-sub">Rafi's own Super Smash-style battle game</p>
+    </div>
+    <div class="game-frame-wrapper">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="game-frame-label">PIXEL FIGHTERS v1.0</div>
+      <!-- 🎮 PASTE YOUR PIXEL FIGHTERS IFRAME OR EMBED CODE HERE 🎮 -->
+      <div class="game-placeholder">
+        <div class="placeholder-inner">
+          <div class="fighting-chars">
+            <span class="char-left">🥷</span>
+            <span class="vs-text">VS</span>
+            <span class="char-right">🤺</span>
+          </div>
+          <p class="placeholder-msg">[ INSERT YOUR PIXEL FIGHTERS GAME HERE ]</p>
+          <p class="placeholder-hint">Paste your CodePen embed or iframe below this comment in the HTML</p>
+          <div class="health-bars">
+            <div class="hbar"><span>P1</span><div class="hfill" style="width:80%;background:#00ff88"></div></div>
+            <div class="hbar right"><div class="hfill" style="width:65%;background:#ff4444"></div><span>P2</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI GAMES -->
+  <section id="games" class="section games-section">
+    <div class="section-header">
+      <h2>🕹️ MINI GAMES</h2>
+      <p class="section-sub">Quick fun while you wait — pick your game!</p>
+    </div>
+
+    <div class="game-tabs">
+      <button class="game-tab active" data-game="reflex">⚡ REFLEX</button>
+      <button class="game-tab" data-game="snake">🐍 SNAKE</button>
+      <button class="game-tab" data-game="memory">🧠 MEMORY</button>
+    </div>
+
+    <!-- REFLEX GAME -->
+    <div id="reflex" class="mini-game active-game">
+      <div class="reflex-area" id="reflexArea">
+        <p id="reflexMsg">Press START to play!</p>
+        <div id="reflexTarget" class="reflex-target hidden"></div>
+      </div>
+      <div class="game-controls">
+        <button class="btn btn-primary" id="reflexStart">▶ START</button>
+        <span class="score-display">BEST: <span id="reflexBest">—</span> ms</span>
+        <span class="score-display">LAST: <span id="reflexLast">—</span> ms</span>
+      </div>
+    </div>
+
+    <!-- SNAKE GAME -->
+    <div id="snake" class="mini-game">
+      <div class="snake-wrapper">
+        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+      </div>
+      <div class="game-controls">
+        <button class="btn btn-primary" id="snakeStart">▶ START</button>
+        <span class="score-display">SCORE: <span id="snakeScore">0</span></span>
+        <span class="score-display">BEST: <span id="snakeBest">0</span></span>
+      </div>
+      <p class="control-hint">Arrow keys or WASD to move</p>
+    </div>
+
+    <!-- MEMORY GAME -->
+    <div id="memory" class="mini-game">
+      <div id="memoryGrid" class="memory-grid"></div>
+      <div class="game-controls">
+        <button class="btn btn-primary" id="memoryStart">🔄 NEW GAME</button>
+        <span class="score-display">MATCHES: <span id="memoryMatches">0</span>/8</span>
+        <span class="score-display">MOVES: <span id="memoryMoves">0</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about-section">
+    <div class="section-header">
+      <h2>👾 ABOUT ME</h2>
+    </div>
+    <div class="about-card">
+      <div class="about-stat-grid">
+        <div class="stat-box"><div class="stat-label">NAME</div><div class="stat-val">RAFI KHAN</div></div>
+        <div class="stat-box"><div class="stat-label">AGE</div><div class="stat-val">14</div></div>
+        <div class="stat-box"><div class="stat-label">SCHOOL</div><div class="stat-val">VILLAGE SCHOOL</div></div>
+        <div class="stat-box"><div class="stat-label">GRADE</div><div class="stat-val">8TH</div></div>
+        <div class="stat-box"><div class="stat-label">POWER</div><div class="stat-val">CODING ⚡</div></div>
+        <div class="stat-box"><div class="stat-label">PROJECT</div><div class="stat-val">PIXEL FIGHTERS</div></div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-row"><span>CODING</span><div class="sbar"><div class="sfill" style="width:88%"></div></div><span>88</span></div>
+        <div class="skill-row"><span>GAME DEV</span><div class="sbar"><div class="sfill" style="width:75%"></div></div><span>75</span></div>
+        <div class="skill-row"><span>GAMING</span><div class="sbar"><div class="sfill c2" style="width:95%"></div></div><span>95</span></div>
+        <div class="skill-row"><span>CREATIVITY</span><div class="sbar"><div class="sfill c3" style="width:92%"></div></div><span>92</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECRET CUSTOMIZER PANEL -->
+  <div id="customizer" class="customizer hidden">
+    <div class="customizer-header">
+      <span>🔧 SECRET SETTINGS</span>
+      <button id="closeCustomizer">✕</button>
+    </div>
+    <div class="customizer-body">
+      <p class="cust-hint">🤫 You found the secret panel!</p>
+
+      <label>THEME COLOR</label>
+      <div class="color-grid">
+        <div class="color-swatch" data-color="#00ffcc" style="background:#00ffcc" title="Neon Cyan"></div>
+        <div class="color-swatch" data-color="#ff00ff" style="background:#ff00ff" title="Magenta"></div>
+        <div class="color-swatch" data-color="#ffdd00" style="background:#ffdd00" title="Gold"></div>
+        <div class="color-swatch" data-color="#ff4444" style="background:#ff4444" title="Red"></div>
+        <div class="color-swatch" data-color="#44aaff" style="background:#44aaff" title="Blue"></div>
+        <div class="color-swatch" data-color="#88ff44" style="background:#88ff44" title="Green"></div>
+        <div class="color-swatch" data-color="#ff8844" style="background:#ff8844" title="Orange"></div>
+        <div class="color-swatch" data-color="#cc88ff" style="background:#cc88ff" title="Purple"></div>
+      </div>
+
+      <label>BACKGROUND</label>
+      <div class="bg-options">
+        <button class="bg-btn active" data-bg="#050510">DEEP SPACE</button>
+        <button class="bg-btn" data-bg="#001100">MATRIX</button>
+        <button class="bg-btn" data-bg="#100010">VOID</button>
+        <button class="bg-btn" data-bg="#0a0a0a">MIDNIGHT</button>
+      </div>
+
+      <label>FONT SIZE</label>
+      <div class="size-options">
+        <button class="size-btn" data-scale="0.85">SMALL</button>
+        <button class="size-btn active" data-scale="1">NORMAL</button>
+        <button class="size-btn" data-scale="1.1">LARGE</button>
+      </div>
+
+      <label>SCANLINES</label>
+      <div class="toggle-row">
+        <button id="toggleScanlines" class="toggle-btn on">ON</button>
+      </div>
+
+      <label>PARTICLE FX</label>
+      <div class="toggle-row">
+        <button id="toggleParticles" class="toggle-btn on">ON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Particle canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <footer>
+    <p>© 2025 RAFI KHAN | VILLAGE SCHOOL | 8TH GRADE</p>
+    <p class="footer-hint">[ PRESS <kbd>R</kbd><kbd>A</kbd><kbd>F</kbd><kbd>I</kbd> OR CLICK THE CORNER DOT FOR SECRET SETTINGS ]</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
